@@ -188,7 +188,7 @@
 struct cod3035x {
 	struct device *dev;
 	struct regmap *regmap;
-	const struct acpm_handle *acpm;
+	struct acpm_handle *acpm;
 	unsigned int acpm_chan;
 	struct snd_soc_jack *jack;
 	struct delayed_work jack_work;

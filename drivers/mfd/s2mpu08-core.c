@@ -51,7 +51,7 @@
 struct device_node *acpm_mfd_node;
 
 struct sec_acpm_shared_bus_context {
-	const struct acpm_handle *acpm;
+	struct acpm_handle *acpm;
 	unsigned int acpm_chan_id;
 	u8 speedy_channel;
 };
@@ -466,7 +466,7 @@ static int s2mpu08_i2c_probe(struct i2c_client *i2c)
 	struct s2mpu08_dev *s2mpu08;
 	struct s2mpu08_platform_data *pdata = i2c->dev.platform_data;
 	struct sec_acpm_shared_bus_context *shared_ctx;
-	const struct acpm_handle *acpm;
+	struct acpm_handle *acpm;
 
 	u8 reg_data;
 	int ret = 0;

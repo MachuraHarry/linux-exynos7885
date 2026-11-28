@@ -818,7 +818,7 @@ static int acpm_channels_init(struct acpm_info *acpm)
 	return 0;
 }
 
-static int acpm_dvfs_get_rate(const struct acpm_handle *handle, u32 id,
+static int acpm_dvfs_get_rate(struct acpm_handle *handle, u32 id,
 			      u32 *rate)
 {
 	u32 cmd[4] = { id, 0, ACPM_DVFS_GET_RATE, 0 };
@@ -840,7 +840,7 @@ static int acpm_dvfs_get_rate(const struct acpm_handle *handle, u32 id,
 	return ret;
 }
 
-static int acpm_dvfs_set_wlbt_flag(const struct acpm_handle *handle)
+static int acpm_dvfs_set_wlbt_flag(struct acpm_handle *handle)
 {
 	u32 cmd[4] = { 7, 1, ACPM_DVFS_SET_FLAG, 0 };
 	struct acpm_xfer xfer = {

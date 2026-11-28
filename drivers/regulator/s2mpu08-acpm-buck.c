@@ -38,7 +38,7 @@
 #define S2MPU08_LDO_ENABLE_US	128
 
 struct s2mpu08_acpm_buck {
-	const struct acpm_handle *acpm;
+	struct acpm_handle *acpm;
 	unsigned int chan;
 	u8 vsel_reg;
 };

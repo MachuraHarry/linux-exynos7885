@@ -27,8 +27,8 @@ struct acpm_pmic_ops {
 };
 
 struct acpm_dvfs_ops {
-	int (*get_rate)(const struct acpm_handle *handle, u32 id, u32 *rate);
-	int (*set_wlbt_flag)(const struct acpm_handle *handle);
+	int (*get_rate)(struct acpm_handle *handle, u32 id, u32 *rate);
+	int (*set_wlbt_flag)(struct acpm_handle *handle);
 };
 
 struct acpm_ops {

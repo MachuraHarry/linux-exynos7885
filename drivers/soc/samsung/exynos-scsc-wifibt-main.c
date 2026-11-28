@@ -105,7 +105,7 @@ struct scsc_fw_allocator {
 
 struct scsc_device {
 	struct regmap *pmu;
-	const struct acpm_handle *acpm;
+	struct acpm_handle *acpm;
 	struct device *dev;
 	struct mutex lock;
 	void __iomem *memory;
