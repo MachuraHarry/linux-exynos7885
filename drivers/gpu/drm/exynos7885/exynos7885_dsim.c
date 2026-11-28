@@ -340,12 +340,12 @@ static void dsim_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 }
 
 static int dsim_bridge_attach(struct drm_bridge *bridge,
+			      struct drm_encoder *encoder,
 			      enum drm_bridge_attach_flags flags)
 {
 	struct exynos7885_dsim *dsim = bridge_to_dsim(bridge);
 
-	return drm_bridge_attach(bridge->encoder, dsim->next_bridge, bridge,
-				 flags);
+	return drm_bridge_attach(encoder, dsim->next_bridge, bridge, flags);
 }
 
 static const struct drm_bridge_funcs dsim_bridge_funcs = {
@@ -363,9 +363,10 @@ static int dsim_probe(struct platform_device *pdev)
 	struct exynos7885_dsim *dsim;
 	int ret;
 
-	dsim = devm_kzalloc(dev, sizeof(*dsim), GFP_KERNEL);
-	if (!dsim)
-		return -ENOMEM;
+	dsim = devm_drm_bridge_alloc(dev, struct exynos7885_dsim, bridge,
+				     &dsim_bridge_funcs);
+	if (IS_ERR(dsim))
+		return PTR_ERR(dsim);
 	dsim->dev = dev;
 	platform_set_drvdata(pdev, dsim);
 
@@ -388,7 +389,6 @@ static int dsim_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsim->pmu),
 				     "failed to get the PMU\n");
 
-	dsim->bridge.funcs = &dsim_bridge_funcs;
 	dsim->bridge.of_node = dev->of_node;
 	dsim->bridge.type = DRM_MODE_CONNECTOR_DSI;
 
