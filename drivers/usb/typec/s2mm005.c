@@ -529,7 +529,7 @@ static int s2mm005_probe(struct i2c_client *client)
 	if (ret)
 		return ret;
 	psy_cfg.drv_data = s;
-	psy_cfg.of_node = dev->of_node;
+	psy_cfg.fwnode = dev_fwnode(dev);
 	s->psy = devm_power_supply_register(dev, &s2mm005_supply_desc, &psy_cfg);
 	if (IS_ERR(s->psy))
 		return PTR_ERR(s->psy);

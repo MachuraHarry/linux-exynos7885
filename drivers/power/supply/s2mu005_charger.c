@@ -260,8 +260,8 @@ static int s2mu005_sink_current(struct s2mu005_charger *chg)
 	int ret, ua = 0, gadget_ua;
 
 	/* Lazy lookup avoids the Type-C controller/VBUS regulator probe cycle. */
-	source = power_supply_get_by_phandle(chg->dev->of_node,
-					    "samsung,usb-port");
+	source = power_supply_get_by_reference(dev_fwnode(chg->dev),
+					       "samsung,usb-port");
 	if (IS_ERR_OR_NULL(source))
 		return 0;
 	ret = power_supply_get_property(source, POWER_SUPPLY_PROP_ONLINE, &val);
@@ -550,7 +550,7 @@ static int s2mu005_charger_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 	psy_cfg.drv_data = chg;
-	psy_cfg.of_node = dev->of_node;
+	psy_cfg.fwnode = dev_fwnode(dev);
 	chg->psy = devm_power_supply_register(dev, &s2mu005_psy_desc, &psy_cfg);
 	if (IS_ERR(chg->psy))
 		return PTR_ERR(chg->psy);

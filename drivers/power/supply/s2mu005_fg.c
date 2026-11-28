@@ -182,7 +182,7 @@ static int s2mu005_fg_i2c_probe(struct i2c_client *client)
 	mutex_init(&fg->lock);
 
 	psy_cfg.drv_data = fg;
-	psy_cfg.of_node = fg->dev->of_node;
+	psy_cfg.fwnode = dev_fwnode(fg->dev);
 
 	i2c_set_clientdata(client, fg);
 
