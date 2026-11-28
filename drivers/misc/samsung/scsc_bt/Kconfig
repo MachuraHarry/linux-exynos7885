@@ -6,6 +6,8 @@ config SCSC_BT_BLUEZ
 	default N
         tristate "SCSC MX BlueZ support"
         depends on SCSC_CORE
+        depends on BT_HCIUART
+        select BT_HCIUART_H4
 
 config SCSC_ANT
 	default N

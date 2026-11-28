@@ -30,11 +30,13 @@
 
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
-#include "../../../bluetooth/h4_recv.h"
+#include "../../../bluetooth/hci_uart.h"
 
 #include <scsc/scsc_logring.h>
 
 static struct hci_dev      		*hdev;
+/* h4_recv_buf() needs a hci_uart; only .hdev and the padding state are used. */
+static struct hci_uart			scsc_hu;
 static struct device 			*dev_ref;
 static const struct file_operations 	*bt_fs;
 static struct workqueue_struct          *wq;
@@ -94,7 +96,7 @@ static void slsi_bt_fs_read_func(struct work_struct *work)
 			break;
 
 		if (ret > 0) {
-			skb = h4_recv_buf(hdev, skb, receive_buffer,
+			skb = h4_recv_buf(&scsc_hu, skb, receive_buffer,
 					ret, scsc_recv_pkts,
 					ARRAY_SIZE(scsc_recv_pkts));
 
@@ -208,6 +210,7 @@ static void slsi_bt_open_worker(struct work_struct *work)
 
 	if (!hdev) {
 		hdev = hci_alloc_dev();
+		scsc_hu.hdev = hdev;
 		if (!hdev) {
 			SCSC_TAG_ERR(BT_COMMON, "failed to allocate hci device\n");
 			return;
