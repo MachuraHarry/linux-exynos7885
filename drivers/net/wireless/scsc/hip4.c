@@ -745,7 +745,7 @@ static int hip4_q_add_signal(struct slsi_hip4 *hip, enum hip4_hip_q_conf conf, s
 
 static void hip4_watchdog(struct timer_list *timer)
 {
-	struct hip4_priv        *hip_priv = from_timer(hip_priv, timer, watchdog);
+	struct hip4_priv        *hip_priv = timer_container_of(hip_priv, timer, watchdog);
 	struct slsi_hip4        *hip = hip_priv->hip;
 	struct slsi_dev         *sdev = container_of(hip, struct slsi_dev, hip4_inst);
 	struct scsc_service     *service;

@@ -1356,7 +1356,7 @@ int slsi_config_default_mgmt_key(struct wiphy      *wiphy,
 	return 0;
 }
 
-int slsi_set_wiphy_params(struct wiphy *wiphy, u32 changed)
+int slsi_set_wiphy_params(struct wiphy *wiphy, int radio_idx, u32 changed)
 {
 	struct slsi_dev *sdev = SDEV_FROM_WIPHY(wiphy);
 	int             r = 0;
@@ -1385,7 +1385,8 @@ int slsi_set_wiphy_params(struct wiphy *wiphy, u32 changed)
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 10, 9))
 int slsi_set_tx_power(struct wiphy *wiphy, struct wireless_dev *wdev,
-		      enum nl80211_tx_power_setting type, int mbm)
+		      int radio_idx, enum nl80211_tx_power_setting type,
+		      int mbm)
 #else
 int slsi_set_tx_power(struct wiphy *wiphy,
 		      enum nl80211_tx_power_setting type, int mbm)
@@ -1408,7 +1409,7 @@ int slsi_set_tx_power(struct wiphy *wiphy,
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 10, 9))
 int slsi_get_tx_power(struct wiphy *wiphy, struct wireless_dev *wdev,
-		      unsigned int link_id, int *dbm)
+		      int radio_idx, unsigned int link_id, int *dbm)
 #else
 int slsi_get_tx_power(struct wiphy *wiphy, int *dbm)
 #endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 10, 9)) */

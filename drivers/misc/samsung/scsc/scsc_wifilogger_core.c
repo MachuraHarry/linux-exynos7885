@@ -78,7 +78,7 @@ static void wlog_ring_finalize(struct scsc_wlog_ring *r)
 		return;
 
 	cancel_work_sync(&r->drain_work);
-	del_timer_sync(&r->drain_timer);
+	timer_delete_sync(&r->drain_timer);
 	destroy_workqueue(r->drain_workq);
 
 	r->initialized = false;
@@ -343,14 +343,14 @@ static int wlog_default_ring_config_change(struct scsc_wlog_ring *r,
 		SCSC_TAG_INFO(WLOG, "ACTIVATED ring: %s\n", r->st.name);
 	} else if (r->state == RING_STATE_ACTIVE && !r->st.verbose_level) {
 		/* Stop timer, cancel pending work */
-		del_timer_sync(&r->drain_timer);
+		timer_delete_sync(&r->drain_timer);
 		cancel_work_sync(&r->drain_work);
 		r->state = RING_STATE_SUSPEND;
 		SCSC_TAG_INFO(WLOG, "SUSPENDED ring: %s\n", r->st.name);
 	} else if (r->state == RING_STATE_ACTIVE) {
 		if (old_interval_sec != r->max_interval_sec) {
 			if (!r->max_interval_sec)
-				del_timer_sync(&r->drain_timer);
+				timer_delete_sync(&r->drain_timer);
 			else
 				mod_timer(&r->drain_timer,
 					  jiffies + msecs_to_jiffies(r->max_interval_sec * 1000));

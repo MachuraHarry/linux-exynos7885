@@ -1515,7 +1515,7 @@ static int slsi_netif_tcp_ack_suppression_stop(struct net_device *dev)
 
 static void slsi_netif_tcp_ack_suppression_timeout(struct timer_list *timer)
 {
-	struct slsi_tcp_ack_s *tcp_ack = from_timer(tcp_ack, timer, timer);
+	struct slsi_tcp_ack_s *tcp_ack = timer_container_of(tcp_ack, timer, timer);
 	struct sk_buff *skb;
 	struct netdev_vif *ndev_vif;
 	struct slsi_dev   *sdev;
