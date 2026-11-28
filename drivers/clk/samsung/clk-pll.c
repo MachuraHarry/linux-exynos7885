@@ -609,7 +609,7 @@ static int samsung_pll1431x_set_rate(struct clk_hw *hw, unsigned long drate,
 static const struct clk_ops samsung_pll1431x_clk_ops = {
 	.recalc_rate = samsung_pll1431x_recalc_rate,
 	.set_rate = samsung_pll1431x_set_rate,
-	.round_rate = samsung_pll_round_rate,
+	.determine_rate = samsung_pll_determine_rate,
 	.enable = samsung_pll1431x_enable,
 	.disable = samsung_pll1431x_disable,
 };
@@ -871,7 +871,7 @@ static int samsung_pll1417x_set_rate(struct clk_hw *hw, unsigned long drate,
 
 static const struct clk_ops samsung_pll1417x_clk_ops = {
 	.recalc_rate = samsung_pll0822x_recalc_rate,
-	.round_rate = samsung_pll_round_rate,
+	.determine_rate = samsung_pll_determine_rate,
 	.set_rate = samsung_pll1417x_set_rate,
 	.enable = samsung_pll3xxx_enable,
 	.disable = samsung_pll3xxx_disable,
